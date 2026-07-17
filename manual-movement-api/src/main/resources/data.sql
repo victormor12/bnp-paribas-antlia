@@ -1,0 +1,11 @@
+MERGE INTO PRODUTO KEY (COD_PRODUTO) VALUES
+    ('P001', 'Produto 001', 'A'),
+    ('P002', 'Produto 002', 'A'),
+    ('P003', 'Produto 003', 'A');
+
+MERGE INTO PRODUTO_COSIF KEY (COD_PRODUTO, COD_COSIF) VALUES
+    ('P001', 'COSIF000001', 'CL0001', 'A'),
+    ('P001', 'COSIF000002', 'CL0002', 'A'),
+    ('P002', 'COSIF000003', 'CL0003', 'A'),
+    ('P002', 'COSIF000004', 'CL0004', 'A'),
+    ('P003', 'COSIF000005', 'CL0005', 'A');

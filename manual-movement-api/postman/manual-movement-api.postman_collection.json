@@ -1,0 +1,190 @@
+{
+  "info": {
+    "_postman_id": "f8ec5be9-d877-4db0-b9dd-c4eb9ca544d5",
+    "name": "Manual Movement API",
+    "description": "Collection para testes manuais da API de movimentos manuais.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "description": "Lista todos os produtos carregados como dados de dominio."
+          },
+          "response": []
+        },
+        {
+          "name": "List Product Cosifs - Success",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/P001/cosifs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "P001",
+                "cosifs"
+              ]
+            },
+            "description": "Lista os cosifs do produto P001."
+          },
+          "response": []
+        },
+        {
+          "name": "List Product Cosifs - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/XXXX/cosifs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "XXXX",
+                "cosifs"
+              ]
+            },
+            "description": "Valida o retorno 404 quando o produto nao existe."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Manual Movements",
+      "item": [
+        {
+          "name": "List Manual Movements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/manual-movements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "manual-movements"
+              ]
+            },
+            "description": "Lista os movimentos manuais existentes."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Manual Movement - Success",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"month\": 2,\n  \"year\": 2019,\n  \"productCode\": \"P001\",\n  \"cosifCode\": \"COSIF000001\",\n  \"description\": \"Movimento criado via Postman\",\n  \"amount\": 150.75\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/manual-movements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "manual-movements"
+              ]
+            },
+            "description": "Cria um novo movimento manual com payload valido."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Manual Movement - Validation Error",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"month\": 0,\n  \"year\": 0,\n  \"productCode\": \"\",\n  \"cosifCode\": \"\",\n  \"description\": \"\",\n  \"amount\": 0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/manual-movements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "manual-movements"
+              ]
+            },
+            "description": "Valida o retorno 400 para payload invalido."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Manual Movement - Product Not Found",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"month\": 2,\n  \"year\": 2019,\n  \"productCode\": \"XXXX\",\n  \"cosifCode\": \"COSIF000001\",\n  \"description\": \"Produto invalido\",\n  \"amount\": 10.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/manual-movements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "manual-movements"
+              ]
+            },
+            "description": "Valida o retorno 404 quando o produto nao existe."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

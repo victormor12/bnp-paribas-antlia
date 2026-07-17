@@ -1,0 +1,15 @@
+.DS_Store
+.idea/
+.vscode/
+
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+
+**/target/
+**/.m2/
+
+.env
+.env.*
+!.env.example

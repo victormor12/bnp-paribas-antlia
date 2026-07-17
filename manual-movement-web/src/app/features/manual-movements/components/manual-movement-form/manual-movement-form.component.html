@@ -1,0 +1,88 @@
+<form [formGroup]="form" [attr.aria-busy]="submitting()" (ngSubmit)="submitForm()" novalidate>
+  <div class="form-grid">
+    <div class="field">
+      <label for="month">Mês</label>
+      <input id="month" type="number" min="1" max="12" formControlName="month" />
+      @if (isInvalid('month')) {
+        <small class="field-error">Informe um mês entre 1 e 12.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="year">Ano</label>
+      <input id="year" type="number" min="1" max="9999" formControlName="year" />
+      @if (isInvalid('year')) {
+        <small class="field-error">Informe um ano válido com até quatro dígitos.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="product">Produto</label>
+      <select id="product" formControlName="productCode">
+        <option value="">Selecione</option>
+        @for (product of activeProducts(); track product.code) {
+          <option [value]="product.code">{{ product.description }}</option>
+        }
+      </select>
+      @if (isInvalid('productCode')) {
+        <small class="field-error">Selecione um produto.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="cosif">Cosif</label>
+      <select id="cosif" formControlName="cosifCode">
+        <option value="">{{ isLoadingCosifs() ? 'Carregando...' : 'Selecione' }}</option>
+        @for (cosif of cosifs(); track cosif.cosifCode) {
+          <option [value]="cosif.cosifCode">{{ cosif.displayLabel }}</option>
+        }
+      </select>
+      @if (isInvalid('cosifCode')) {
+        <small class="field-error">Selecione um código Cosif.</small>
+      } @else if (cosifErrorMessage()) {
+        <small class="field-error">{{ cosifErrorMessage() }}</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="amount">Valor</label>
+      <input id="amount" type="number" min="0.01" step="0.01" formControlName="amount" />
+      @if (isInvalid('amount')) {
+        <small class="field-error">Informe um valor maior ou igual a 0,01.</small>
+      }
+    </div>
+
+    <div class="field field--full">
+      <label for="description">Descrição</label>
+      <textarea id="description" rows="3" maxlength="50" formControlName="description"></textarea>
+      <div class="field-meta">
+        @if (isInvalid('description')) {
+          <small class="field-error">Informe uma descrição com até 50 caracteres.</small>
+        }
+        <small>{{ form.controls.description.value.length }}/50</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button
+      class="button button--secondary"
+      type="button"
+      [disabled]="!isEditing() || submitting()"
+      (click)="clearForm()"
+    >
+      Limpar
+    </button>
+    <button
+      class="button button--secondary"
+      type="button"
+      [disabled]="isEditing() || unavailable() || submitting()"
+      (click)="startNewMovement()"
+    >
+      Novo
+    </button>
+    <button class="button button--primary" type="submit" [disabled]="!isEditing() || submitting()">
+      {{ submitting() ? 'Incluindo...' : 'Incluir' }}
+    </button>
+  </div>
+</form>

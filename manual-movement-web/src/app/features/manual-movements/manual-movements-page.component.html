@@ -1,0 +1,62 @@
+<main class="page-shell">
+  <header class="page-header">
+    <p class="eyebrow">Operações</p>
+    <h1>Movimentos Manuais</h1>
+    <p class="subtitle">Consulte e registre movimentos financeiros manuais.</p>
+  </header>
+
+  <section class="card" aria-labelledby="form-title">
+    <div class="section-heading">
+      <div>
+        <h2 id="form-title">Novo movimento</h2>
+        <p>Use o botão Novo para habilitar o preenchimento.</p>
+      </div>
+    </div>
+
+    @if (submissionFeedback(); as feedback) {
+      <div
+        class="notification"
+        [class.notification--success]="feedback.type === 'success'"
+        [class.notification--error]="feedback.type === 'error'"
+        [attr.role]="feedback.type === 'error' ? 'alert' : 'status'"
+      >
+        {{ feedback.message }}
+      </div>
+    }
+
+    <app-manual-movement-form
+      [products]="products()"
+      [unavailable]="isLoading() || !!errorMessage()"
+      [submitting]="isSubmitting()"
+      (createRequested)="createManualMovement($event)"
+    />
+  </section>
+
+  <section class="card" aria-labelledby="movements-title">
+    <div class="section-heading">
+      <div>
+        <h2 id="movements-title">Movimentos cadastrados</h2>
+        <p>Listagem completa dos movimentos registrados.</p>
+      </div>
+    </div>
+
+    @if (isLoading()) {
+      <div class="feedback" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Carregando movimentos...</span>
+      </div>
+    } @else if (errorMessage()) {
+      <div class="feedback feedback--error" role="alert">
+        <p>{{ errorMessage() }}</p>
+        <button type="button" (click)="loadPageData()">Tentar novamente</button>
+      </div>
+    } @else if (movements().length === 0) {
+      <div class="feedback" role="status">
+        <strong>Nenhum movimento encontrado.</strong>
+        <span>Os novos registros aparecerão aqui.</span>
+      </div>
+    } @else {
+      <app-manual-movements-grid [movements]="movements()" />
+    }
+  </section>
+</main>

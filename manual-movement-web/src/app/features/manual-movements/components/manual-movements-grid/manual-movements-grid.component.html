@@ -1,0 +1,42 @@
+<div class="table-container">
+  <table>
+    <caption>
+      Movimentos manuais cadastrados
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Mês</th>
+        <th scope="col">Ano</th>
+        <th scope="col">Código do produto</th>
+        <th scope="col">Descrição do produto</th>
+        <th scope="col">Nº lançamento</th>
+        <th scope="col">Descrição</th>
+        <th class="amount" scope="col">Valor</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (
+        movement of movements();
+        track movement.year +
+          '-' +
+          movement.month +
+          '-' +
+          movement.launchNumber +
+          '-' +
+          movement.productCode +
+          '-' +
+          movement.cosifCode
+      ) {
+        <tr>
+          <td>{{ movement.month | number: '2.0-0' }}</td>
+          <td>{{ movement.year }}</td>
+          <td>{{ movement.productCode }}</td>
+          <td>{{ movement.productDescription }}</td>
+          <td>{{ movement.launchNumber | number: '3.0-0' }}</td>
+          <td>{{ movement.description }}</td>
+          <td class="amount">{{ movement.amount | currency: 'BRL' : 'symbol' : '1.2-2' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
